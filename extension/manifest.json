@@ -1,0 +1,44 @@
+{
+  "manifest_version": 3,
+  "name": "Jumpscare",
+  "version": "1.0",
+  "description": "Randomly overlays a video clip on any webpage at random intervals.",
+  "permissions": [
+    "storage",
+    "scripting",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "<all_urls>"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Jumpscare Settings"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "videos/asd.mp4",
+        "videos/explosion.mp4",
+        "videos/mpf.mp4"
+      ],
+      "matches": [
+        "<all_urls>"
+      ]
+    }
+  ]
+}
